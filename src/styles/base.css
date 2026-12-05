@@ -1,0 +1,255 @@
+:root {
+  /* Accent sampled from the pink → violet brand gradient. */
+  --fp-accent: #a855f7;
+  --fp-accent-strong: #7e22ce;
+  --fp-accent-soft: rgba(168, 85, 247, 0.12);
+  --fp-accent-gradient: linear-gradient(180deg, #eb6dbf 0%, #aa68ff 100%);
+  --fp-accent-gradient-hover: linear-gradient(180deg, #dd5aa9 0%, #9350f0 100%);
+  --fp-surface: #ffffff;
+  --fp-surface-soft: #f5f5f7;
+  --fp-text: #1c1c1e;
+  --fp-muted: #6b6b72;
+  --fp-border: #e4e4e8;
+  --fp-danger: #d92d20;
+  --fp-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+  --fp-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fp-surface: #1d1d1f;
+    --fp-surface-soft: #2a2a2d;
+    --fp-text: #f5f5f7;
+    --fp-muted: #a1a1a8;
+    --fp-border: #3a3a3e;
+    --fp-accent-strong: #c084fc;
+    --fp-accent-soft: rgba(180, 120, 255, 0.2);
+    --fp-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.fp-link-group,
+.fp-link-group *,
+.fp-dock,
+.fp-dock * {
+  box-sizing: border-box;
+}
+
+.fp-link-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  box-shadow: none;
+  font-family: var(--fp-font);
+  font-size: 16px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Kinopoisk paints its own wrappers inside the action row, and some of those
+   rules (e.g. `[class*=buttonsContainer] > div`) also catch our group and draw
+   a white plate behind the pill. Keep the group a bare container; the extra
+   `body` + `[data-fp-ui]` specificity makes this win even over a moderately
+   specific host rule, not just over element defaults. */
+body .fp-link-group[data-fp-ui] {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.fp-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  max-width: min(360px, 70vw);
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--fp-accent) !important;
+  background-image: var(--fp-accent-gradient) !important;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* Match Kinopoisk's own buttons: a subtle scale on hover and a press-down on
+   click, with no decorative shadow. The hovered segment also dims slightly, so
+   in the split group only the control under the pointer darkens. */
+.fp-link:hover {
+  color: #ffffff !important;
+  filter: brightness(0.93);
+  transform: scale(1.05);
+}
+
+.fp-link:active {
+  transform: scale(0.98);
+}
+
+.fp-link:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px;
+  transform: scale(1.05);
+}
+
+/* Kinopoisk's own 52px buttons use a 24px icon slot (2.4rem); match it so the
+   play mark and the gear line up with the native buttons. */
+.fp-link svg,
+.fp-link__gear svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.fp-link__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-link__gear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  color: #3a3a3c;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.fp-link__gear:hover {
+  background: #ffffff;
+  color: #111111;
+  filter: brightness(0.93);
+}
+
+.fp-link__gear:focus-visible {
+  outline: 2px solid var(--fp-accent);
+  outline-offset: 2px;
+}
+
+.fp-link-group [hidden],
+.fp-dock [hidden] {
+  display: none !important;
+}
+
+.fp-link-float {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 2147483000;
+  display: flex;
+  max-width: calc(100vw - 40px);
+}
+
+.fp-link-float .fp-link-group {
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Inside Kinopoisk's own button row the group is a flex child: it must not add
+   the margin used for a standalone inline mount. */
+body .fp-link-group--inside[data-fp-ui] {
+  margin: 0;
+}
+
+/* The gear shown: one segmented pill. The link and the gear share the gradient
+   and scale together on hover, so the two controls read as a single button
+   group instead of two separate buttons. */
+body .fp-link-group--split[data-fp-ui] {
+  gap: 0;
+  border-radius: 999px;
+  /* The gradient also fills the 1px joint, so no page background (or a white
+     wrapper painted by Kinopoisk) can show through between the segments. */
+  background: var(--fp-accent-gradient) !important;
+  transition: transform 0.2s ease;
+}
+
+body .fp-link-group--split[data-fp-ui]:hover {
+  transform: scale(1.05);
+}
+
+body .fp-link-group--split[data-fp-ui]:active {
+  transform: scale(0.98);
+}
+
+.fp-link-group--split .fp-link {
+  padding-right: 18px;
+  border-radius: 999px 0 0 999px;
+  box-shadow: none;
+}
+
+.fp-link-group--split .fp-link:hover,
+.fp-link-group--split .fp-link:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Keep the focus ring inside the segment instead of drawing across the joint. */
+.fp-link-group--split .fp-link:focus-visible {
+  outline-offset: -4px;
+  transform: none;
+}
+
+.fp-link-group--split .fp-link__gear {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 0 999px 999px 0;
+  background: var(--fp-accent-gradient) !important;
+  color: #ffffff;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fp-link-group--split .fp-link__gear:hover {
+  color: #ffffff;
+}
+
+.fp-link-group--split .fp-link__gear:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+@media (max-width: 480px) {
+  .fp-link__text {
+    max-width: 44vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-link,
+  .fp-link__gear,
+  body .fp-link-group--split[data-fp-ui] {
+    transition: none;
+  }
+  .fp-link:hover,
+  .fp-link:focus-visible,
+  .fp-link:active,
+  .fp-link__gear:hover,
+  body .fp-link-group--split[data-fp-ui]:hover,
+  body .fp-link-group--split[data-fp-ui]:active {
+    transform: none;
+  }
+}
+
+@media print {
+  .fp-link-float {
+    display: none !important;
+  }
+}

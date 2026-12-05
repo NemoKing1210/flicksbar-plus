@@ -1,0 +1,21 @@
+# Line endings and language hints for the generated scripts.
+* text=auto eol=lf
+
+*.user.js text eol=lf linguist-language=JavaScript
+*.meta.js text eol=lf linguist-language=JavaScript
+
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
